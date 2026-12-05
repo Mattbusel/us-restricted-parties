@@ -1,72 +1,75 @@
 {
  "schema": 1,
  "url": "https://raw.githubusercontent.com/Mattbusel/us-restricted-parties/status/status.json",
- "generated_at": "2026-12-04T14:49:28Z",
- "ok": true,
+ "generated_at": "2026-12-05T15:36:13Z",
+ "ok": false,
  "build_ok": true,
  "job_status": "success",
- "run_url": "https://github.com/Mattbusel/us-restricted-parties/actions/runs/47357520942",
- "last_release_tag": "data-2026-12-04",
+ "run_url": "https://github.com/Mattbusel/us-restricted-parties/actions/runs/47536887002",
+ "last_release_tag": "data-2026-12-05",
  "released_this_run": true,
  "lists_unchanged_since_last_release": false,
- "content_sha256": "f0baf109597150083cfb25c9efb16b3c714cf13efecebe960e0e65356dae5b3f",
+ "content_sha256": "ec5fc52bec44d33a1dc070064cefe62a19c09074dde57038839f8242f2ab9a8d",
  "lists": {
   "us_dod_1260h": {
-   "fetched_at": "2026-12-04T14:46:55Z",
-   "upstream_ok": true,
+   "fetched_at": null,
+   "upstream_ok": false,
    "rows": 186,
    "sha256": "bee51e5d6d70dbfd3533687d896cafd3baf3ef7e75ff632e4d39f24ae7377db5",
    "data_date": "2026-12-04",
    "latest_listing": "2026-06-10",
-   "error": null
+   "error": "StopIteration: "
   },
   "us_far_889": {
-   "fetched_at": "2026-12-04T14:46:55Z",
+   "fetched_at": "2026-12-05T15:33:57Z",
    "upstream_ok": true,
    "rows": 5,
-   "sha256": "ee554c66020d355040a1b587fdb19efd5963632f869a961bef3280981cabd21d",
-   "data_date": "2026-12-04",
+   "sha256": "092a6469778b9b1e60c474fa91a016ff61160b4157e3b3a28c792ff1f437ff67",
+   "data_date": "2026-12-05",
    "latest_listing": "2019-08-13",
    "error": null
   },
   "us_fcc_covered": {
-   "fetched_at": "2026-12-04T14:46:55Z",
+   "fetched_at": "2026-12-05T15:33:57Z",
    "upstream_ok": true,
    "rows": 14,
    "sha256": "a5afedfb3af1f2453c558582db20384dd608d4770bbedd22b326b554f4be9b26",
-   "data_date": "2026-12-04",
+   "data_date": "2026-12-05",
    "latest_listing": "2026-12-02",
    "error": null
   },
   "us_dhs_uflpa": {
-   "fetched_at": "2026-12-04T14:46:55Z",
-   "upstream_ok": true,
+   "fetched_at": null,
+   "upstream_ok": false,
    "rows": 190,
    "sha256": "ecc55e47ecc08841bf8c15a06b01faa48d3698fee6b6eaf64757f8e85adde904",
    "data_date": "2026-12-04",
    "latest_listing": "2026-10-29",
-   "error": null
+   "error": "RuntimeError: UFLPA: no entity list appendix in the notice"
   },
   "us_biosecure": {
-   "fetched_at": "2026-12-04T14:46:55Z",
-   "upstream_ok": true,
+   "fetched_at": null,
+   "upstream_ok": false,
    "rows": 10,
    "sha256": "a206cedb0f3e7ed104871a0f40531c38fe601ea1c1cbafc530fd8e682610cf34",
    "data_date": "2026-12-04",
    "latest_listing": "2026-06-10",
-   "error": null
+   "error": "StopIteration: "
   }
  },
  "affiliates": {
   "built": true,
   "upstream_ok": true,
   "stale": false,
-  "data_date": "2026-12-04",
+  "data_date": "2026-12-05",
   "rows": 177,
-  "sha256": "7021f593e868012b443d775a38f64cdff46fdf894a7613d37f03ac313d8e266c",
+  "sha256": "65e2315a3464459247a029994358497ad4acfd3e712a53d8f6ca62306b59e622",
   "gleif_route": "golden-copy",
   "gleif_coverage": "full",
   "error": null
  },
- "errors": {}
+ "errors": {
+  "us_dod_1260h": "StopIteration: ",
+  "us_dhs_uflpa": "RuntimeError: UFLPA: no entity list appendix in the notice"
+ }
 }
