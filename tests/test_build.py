@@ -131,6 +131,48 @@ class Sources(unittest.TestCase):
         aihua = next(e for e in ents if e.startswith('Hunan Aihua'))  # trailing period after the parenthesis
         self.assertEqual(build.parse_entry(aihua)['aliases'], ['Aihua Group', 'AiSHi'])
 
+    def test_fr_text_falls_back_to_govinfo_on_request_access_html(self):
+        doc = dict(document_number='2026-11571', publication_date='2026-06-10',
+                   raw_text_url='https://www.federalregister.gov/documents/full_text/text/2026/06/10/2026-11571.txt')
+        gate = b'<!DOCTYPE html><html><head><title>Federal Register :: Request Access</title></head><body>CAPTCHA</body></html>'
+        notice = (FIX / 'fr_1260h_excerpt.txt').read_bytes()
+        seen = []
+
+        def fake_fetch(url):
+            seen.append(url)
+            return gate if 'federalregister.gov' in url else notice
+
+        with mock.patch.object(build, 'fetch', side_effect=fake_fetch):
+            self.assertEqual(build.fr_text(doc), notice)
+        self.assertEqual(seen, [
+            doc['raw_text_url'],
+            'https://www.govinfo.gov/content/pkg/FR-2026-06-10/html/2026-11571.htm',
+        ])
+
+    def test_fr_text_falls_back_to_govinfo_on_fetch_error(self):
+        doc = dict(document_number='2026-22094', publication_date='2026-10-29',
+                   raw_text_url='https://www.federalregister.gov/documents/full_text/text/2026/10/29/2026-22094.txt')
+        notice = (FIX / 'fr_uflpa_excerpt.txt').read_bytes()
+
+        def fake_fetch(url):
+            if 'federalregister.gov' in url:
+                raise RuntimeError('403')
+            return notice
+
+        with mock.patch.object(build, 'fetch', side_effect=fake_fetch):
+            self.assertEqual(build.fr_text(doc), notice)
+
+    def test_fr_text_uses_raw_text_url_when_valid_and_rejects_bad_fallback(self):
+        doc = dict(document_number='2026-11571', publication_date='2026-06-10',
+                   raw_text_url='https://www.federalregister.gov/documents/full_text/text/2026/06/10/2026-11571.txt')
+        notice = (FIX / 'fr_1260h_excerpt.txt').read_bytes()
+        with mock.patch.object(build, 'fetch', return_value=notice) as m:
+            self.assertEqual(build.fr_text(doc), notice)
+            m.assert_called_once_with(doc['raw_text_url'])
+        with mock.patch.object(build, 'fetch', return_value=b'<html><body>blocked</body></html>'):
+            with self.assertRaises(RuntimeError):
+                build.fr_text(doc)
+
 
 class Records(unittest.TestCase):
     def test_senzing_shape_and_relationships(self):

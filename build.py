@@ -26,6 +26,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 FR_API = 'https://www.federalregister.gov/api/v1/documents.json'
+GOVINFO_FR = 'https://www.govinfo.gov/content/pkg/FR-{date}/html/{doc}.htm'
 FCC_URL = 'https://www.fcc.gov/supplychain/coveredlist'
 UFLPA_URL = 'https://www.dhs.gov/uflpa-entity-list'
 ECFR = 'https://www.ecfr.gov/api/versioner/v1'
@@ -264,6 +265,38 @@ def fr_search(term, agency=None, doc_type=None, order='oldest'):
     return fetch_json(FR_API + '?' + urllib.parse.urlencode(q, doseq=True)).get('results', [])
 
 
+def _is_fr_notice(raw):
+    head = raw[:1024].lower()
+    if b'<html' in head or b'<!doctype html' in head:
+        return b'<pre>' in raw.lower()
+    return bool(raw.strip())
+
+
+def fr_text(doc):
+    """Fetch a Federal Register notice body, falling back to GPO's GovInfo granule HTML.
+
+    federalregister.gov's /documents/full_text/ paths can answer HTTP 200 with a 'Request Access' CAPTCHA page
+    or fail; GovInfo serves the same GPO <pre> file."""
+    url, err = doc.get('raw_text_url'), None
+    if url:
+        try:
+            raw = fetch(url)
+            if _is_fr_notice(raw):
+                return raw
+            err = RuntimeError(f'FR raw_text_url returned non-notice HTML: {url}')
+        except Exception as e:
+            err = e
+    date, num = doc.get('publication_date'), doc.get('document_number')
+    if date and num:
+        fallback = GOVINFO_FR.format(date=date, doc=num)
+        log('FR:', num, 'falling back to GovInfo (', err, ')')
+        raw = fetch(fallback)
+        if _is_fr_notice(raw):
+            return raw
+        raise RuntimeError(f'GovInfo returned non-notice HTML: {fallback}')
+    raise err or RuntimeError('FR notice missing raw_text_url and GovInfo identifiers')
+
+
 def fr_paragraphs(raw):
     t = decode(raw)
     m = re.search(r'<pre>([\s\S]*?)</pre>', t)
@@ -338,13 +371,13 @@ def pull_1260h():
     if not full:
         raise RuntimeError('1260H: no Notice of Availability found in the Federal Register')
     cur = full[-1]
-    ents, removed_in_full = parse_1260h_list(fr_paragraphs(fetch(cur['raw_text_url'])))
+    ents, removed_in_full = parse_1260h_list(fr_paragraphs(fr_text(cur)))
     rows = [dict(text=e, effective=cur['publication_date'], doc=cur['document_number'], url=cur['html_url']) for e in ents]
     later = []
     for d in docs:
         if d['publication_date'] < cur['publication_date'] or d['document_number'] == cur['document_number']:
             continue
-        paras = fr_paragraphs(fetch(d['raw_text_url']))
+        paras = fr_paragraphs(fr_text(d))
         if 'Removal' in d['title']:
             for name in parse_single_notice(paras, 'delist') + parse_single_notice(paras, 'remov'):
                 later.append(dict(action='removed', name=name, date=d['publication_date'], doc=d['document_number'], url=d['html_url']))
@@ -496,7 +529,7 @@ def pull_uflpa_fr():
     if not docs:
         raise RuntimeError('UFLPA: no Federal Register notice found')
     d = docs[0]
-    as_of, ents = parse_uflpa_appendix(fetch(d['raw_text_url']))
+    as_of, ents = parse_uflpa_appendix(fr_text(d))
     rows = [dict(text=e, effective=as_of, doc=d['document_number'], url=d['html_url'], date_from_notice=True) for e in ents]
     if len(rows) < 50:
         raise RuntimeError(f'UFLPA: only {len(rows)} entries in FR {d["document_number"]}')
