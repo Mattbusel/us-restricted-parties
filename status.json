@@ -1,18 +1,18 @@
 {
  "schema": 1,
  "url": "https://raw.githubusercontent.com/Mattbusel/us-restricted-parties/status/status.json",
- "generated_at": "2026-12-07T14:17:09Z",
+ "generated_at": "2026-12-07T19:12:38Z",
  "ok": true,
  "build_ok": true,
  "job_status": "success",
- "run_url": "https://github.com/Mattbusel/us-restricted-parties/actions/runs/47839566250",
+ "run_url": "https://github.com/Mattbusel/us-restricted-parties/actions/runs/47899207290",
  "last_release_tag": "data-2026-12-07",
- "released_this_run": true,
- "lists_unchanged_since_last_release": false,
+ "released_this_run": false,
+ "lists_unchanged_since_last_release": true,
  "content_sha256": "238bbf3d8b8f14723d435ad1905f0ee053489e39538ba1a0ffa086978b5c6b0a",
  "lists": {
   "us_dod_1260h": {
-   "fetched_at": "2026-12-07T14:15:02Z",
+   "fetched_at": "2026-12-07T19:10:41Z",
    "upstream_ok": true,
    "rows": 186,
    "sha256": "bee51e5d6d70dbfd3533687d896cafd3baf3ef7e75ff632e4d39f24ae7377db5",
@@ -21,7 +21,7 @@
    "error": null
   },
   "us_far_889": {
-   "fetched_at": "2026-12-07T14:15:02Z",
+   "fetched_at": "2026-12-07T19:10:41Z",
    "upstream_ok": true,
    "rows": 5,
    "sha256": "092a6469778b9b1e60c474fa91a016ff61160b4157e3b3a28c792ff1f437ff67",
@@ -30,7 +30,7 @@
    "error": null
   },
   "us_fcc_covered": {
-   "fetched_at": "2026-12-07T14:15:02Z",
+   "fetched_at": "2026-12-07T19:10:41Z",
    "upstream_ok": true,
    "rows": 14,
    "sha256": "a5afedfb3af1f2453c558582db20384dd608d4770bbedd22b326b554f4be9b26",
@@ -39,7 +39,7 @@
    "error": null
   },
   "us_dhs_uflpa": {
-   "fetched_at": "2026-12-07T14:15:02Z",
+   "fetched_at": "2026-12-07T19:10:41Z",
    "upstream_ok": true,
    "rows": 190,
    "sha256": "ecc55e47ecc08841bf8c15a06b01faa48d3698fee6b6eaf64757f8e85adde904",
@@ -48,7 +48,7 @@
    "error": null
   },
   "us_biosecure": {
-   "fetched_at": "2026-12-07T14:15:02Z",
+   "fetched_at": "2026-12-07T19:10:41Z",
    "upstream_ok": true,
    "rows": 10,
    "sha256": "a206cedb0f3e7ed104871a0f40531c38fe601ea1c1cbafc530fd8e682610cf34",
@@ -63,7 +63,7 @@
   "stale": false,
   "data_date": "2026-12-07",
   "rows": 177,
-  "sha256": "6868151b4c550cba16760ccddd2c41f6d18a2036e8c50127a37b789c98e62971",
+  "sha256": "9e013fc4009234ed57c4b9a6cbce4bf79c7af7974740059791ad592b11a9dcab",
   "gleif_route": "golden-copy",
   "gleif_coverage": "full",
   "error": null

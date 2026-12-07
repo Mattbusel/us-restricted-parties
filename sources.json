@@ -1,6 +1,6 @@
 {
  "errors": {},
- "generated_at": "2026-12-07T14:17:12Z",
+ "generated_at": "2026-12-07T19:12:40Z",
  "lists": {
   "biosecure": {
    "basis": "OMB has not published its list (due Dec 18 2026)",
@@ -26,7 +26,7 @@
   "csl": {
    "basis": "newest source_last_updated in the CSL",
    "source": "https://data.trade.gov/downloadable_consolidated_screening_list/v1/consolidated.json",
-   "updated": "2026-12-02T15:13:08Z"
+   "updated": "2026-12-07T15:02:08Z"
   },
   "dhs_uflpa": {
    "basis": "newest listing or Federal Register notice in the feed manifest",
@@ -56,7 +56,7 @@
   "ofac_sdn": {
    "basis": "Last-Modified of the OFAC Sanctions List Service file",
    "source": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV",
-   "updated": "2026-12-02T14:33:12Z"
+   "updated": "2026-12-07T15:02:01Z"
   }
  },
  "schema": 1
