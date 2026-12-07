@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.1 (2026-12-07)
+
+The data files, their URLs and the daily build are unchanged.
+
+- `manifest.json` gains a `premium` entry pointing at the optional paid feed (feed.tensorust.com). Additive: it is not
+  part of `content_sha256` and readers that do not know it ignore it.
+- The CLI summary, `coverage` text output, the coverage Action's step summary and `tools/check_names.py` print one line
+  naming the premium feed. Data output (`--json`, `--format jsonl/csv/ftm`) is unchanged.
+- docs/premium.md, and a premium section in docs/watchman.md (key as HTTP Basic auth in the Senzing `Location`).
+
 ## 0.7.0 (2026-11-20)
 
 Why: "screened against sanctions" usually means screened against the lists that were easy to download, and nothing

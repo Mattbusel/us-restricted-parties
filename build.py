@@ -31,6 +31,12 @@ FCC_URL = 'https://www.fcc.gov/supplychain/coveredlist'
 UFLPA_URL = 'https://www.dhs.gov/uflpa-entity-list'
 ECFR = 'https://www.ecfr.gov/api/versioner/v1'
 FEED_URL = 'https://github.com/Mattbusel/us-restricted-parties'
+# Pointer to the optional paid feed, written into manifest.json as `premium`. Additive: readers that do not know the key ignore
+# it, it is not part of content_sha256, and nothing in this feed changes because of it.
+PREMIUM = {'url': 'https://feed.tensorust.com/v1/latest/', 'pricing': 'https://tensorust.com/restricted-parties',
+           'adds': 'LEI, UEI, EIN and CIK identifiers on listed records; companies listed parties own or control and their US '
+                   'subsidiaries, with proof; Federal Register notices before they publish; full history; SLA',
+           'note': 'Optional and separate. This feed stays free at these URLs under CC BY 4.0.'}
 
 LISTS = {
     'us_dod_1260h': dict(data_source='US_DOD_1260H', name='DoD Chinese Military Companies (Section 1260H)',
@@ -732,6 +738,7 @@ def main(argv=None):
     (out / 'all.csv').write_text(names_csv(allrecs), encoding='utf8', newline='\n')
     manifest['content_sha256'] = hashlib.sha256(''.join(manifest['lists'][k]['sha256'] for k in sorted(manifest['lists'])).encode()).hexdigest()
     manifest['names_changed'] = bool(changes) or not prev_manifest
+    manifest['premium'] = PREMIUM
     (out / 'manifest.json').write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + '\n', encoding='utf8', newline='\n')
 
     lines = [f'# Build {now[:10]}', '']

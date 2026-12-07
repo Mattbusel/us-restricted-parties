@@ -38,7 +38,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Dict, Iterable, Iterator, List, Optional
 
-__version__ = "0.7.0"
+__version__ = "0.7.1"
 
 __all__ = [
     "__version__", "REPO", "LATEST", "RELEASES", "LISTS", "AFFILIATES", "CSV_FIELDS", "Record",
@@ -49,6 +49,9 @@ __all__ = [
 REPO = "https://github.com/Mattbusel/us-restricted-parties"
 LATEST = REPO + "/releases/latest/download/"
 RELEASES = REPO + "/releases/download/"
+# One line after the human-readable outputs (summary, coverage text, the Action's step summary), never in data output.
+PREMIUM_NOTE = ("Premium (optional, paid): LEI/UEI/EIN/CIK on listed records, companies they own and their US subsidiaries, "
+                "intraday Federal Register notices: https://tensorust.com/restricted-parties")
 LISTS = ("us_dod_1260h", "us_far_889", "us_fcc_covered", "us_dhs_uflpa", "us_biosecure")
 # Derived feed: companies listed parties own or control (docs/affiliates.md). Screen against
 # "affiliates.covered"; "affiliates.review" is control without a 50 percent share.
@@ -347,6 +350,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         for ds, n in sorted(counts.items()):
             print(f"{ds:<16} {n:>5} records", file=out)
         print(f"{'total':<16} {len(recs):>5} records", file=out)
+        print(PREMIUM_NOTE, file=out)
     elif args.format == "jsonl":
         for r in recs:
             out.write(json.dumps(r, ensure_ascii=False) + "\n")

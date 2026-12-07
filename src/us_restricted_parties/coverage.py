@@ -926,6 +926,11 @@ _MARK = {"ok": "ok", "declared": "declared", "missing": "MISSING", "stale": "STA
          "not_published": "not published"}
 
 
+def _premium_note() -> str:
+    from . import PREMIUM_NOTE
+    return PREMIUM_NOTE
+
+
 def render_text(rep: Report) -> str:
     out = [f"US restricted list coverage of {', '.join(rep.inputs)} (agency dates: sources.json "
            f"{rep.sources_generated_at or 'unknown'})", ""]
@@ -939,6 +944,7 @@ def render_text(rep: Report) -> str:
                    + ", ".join(r.id for r in rep.failed))
     else:
         out.append("PASS: every required US restricted list is present, current and has names.")
+    out.append(_premium_note())
     return "\n".join(out)
 
 
@@ -950,6 +956,7 @@ def render_markdown(rep: Report) -> str:
     out.append("")
     out.append("**FAIL**: " + ", ".join(f"`{r.id}`" for r in rep.failed) if rep.failed
                else "**PASS**: every required list is present, current and has names.")
+    out += ["", _premium_note()]
     return "\n".join(out) + "\n"
 
 

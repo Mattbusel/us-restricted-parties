@@ -76,6 +76,7 @@ def main():
             parent = f" | subsidiary of {r['PARENT_NAME']}" if r.get('PARENT_NAME') else ''
             print(f"{name}\t{score}\t{r['LIST_NAME']}\t{r['NAME_ORG']} (matched '{via}'){parent}\t{r.get('SOURCE_URL', '')}")
     print(f'# {len(rows)} names screened against {len(recs)} records, {n_hit} hits (min {a.min})', file=sys.stderr)
+    print('# premium (optional, paid): companies these parties own, US subsidiaries with UEI, LEI/EIN/CIK: https://tensorust.com/restricted-parties', file=sys.stderr)
 
 
 if __name__ == '__main__':

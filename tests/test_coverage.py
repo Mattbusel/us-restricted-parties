@@ -273,6 +273,7 @@ class Cli(unittest.TestCase):
         code, out = self.cli(str(FIX / "feed"), str(FIX / "csl"), "--sources", str(FIX / "sources.json"))
         self.assertEqual(code, 0, out)
         self.assertIn("PASS", out)
+        self.assertTrue(out.rstrip().endswith("https://tensorust.com/restricted-parties"), out[-200:])
 
     def test_bad_input(self):
         code, _ = self.cli(str(FIX / "nope"), "--sources", str(FIX / "sources.json"))
@@ -293,6 +294,7 @@ class Cli(unittest.TestCase):
             self.assertEqual(code, 1)
             self.assertIn("::error title=dhs_uflpa missing::", out)
             self.assertIn("| UFLPA Entity List", summary.read_text(encoding="utf-8"))
+            self.assertIn("tensorust.com/restricted-parties", summary.read_text(encoding="utf-8"))
 
     def test_list_ids(self):
         code, out = self.cli("--list-ids")

@@ -36,6 +36,30 @@ curl "http://localhost:8084/v2/search?name=Hikvision&type=business&limit=3"
 For air-gapped deployments, download the files on a schedule and use `file:///path/to/us_dod_1260h.jsonl` as
 the `Location`.
 
+## Premium feed
+
+The [premium feed](premium.md) serves the same file names with identifiers and the companies under listed parties
+added. Watchman's Senzing download has no header option, but Go's HTTP client turns user information in the URL into
+HTTP Basic auth, and the premium feed accepts the key as the Basic password. Watchman logs only the host of a download,
+so the key does not reach its logs:
+
+```yaml
+Watchman:
+  Download:
+    Senzing:
+      - SourceList: "us_dod_1260h"
+        Location: "https://key:URP_KEY@feed.tensorust.com/v1/latest/us_dod_1260h.jsonl"
+      - SourceList: "us_far_889"
+        Location: "https://key:URP_KEY@feed.tensorust.com/v1/latest/us_far_889.jsonl"
+      - SourceList: "us_fcc_covered"
+        Location: "https://key:URP_KEY@feed.tensorust.com/v1/latest/us_fcc_covered.jsonl"
+      - SourceList: "us_dhs_uflpa"
+        Location: "https://key:URP_KEY@feed.tensorust.com/v1/latest/us_dhs_uflpa.jsonl"
+```
+
+Replace `URP_KEY` with your key (it is URL-safe). Rows that are not listed themselves carry `LISTED: false` and point at
+the listed record, so a match on one of them shows which listed party it sits under.
+
 ## Aliases
 
 Every record carries its primary name twice: as the flat `NAME_ORG` field and as the `PRIMARY` entry of the `NAMES`
