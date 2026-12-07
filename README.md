@@ -11,7 +11,7 @@ This repo is the fix for both halves. It rebuilds the five lists that are in nei
 ```yaml
 - uses: actions/checkout@v4
   with: { fetch-depth: 0 }
-- uses: Mattbusel/us-restricted-parties@v0.7.0   # OFAC SDN + non-SDN, CSL, BIS EL/MEU/UVL, 1260H, 889, FCC, UFLPA
+- uses: Mattbusel/us-restricted-parties@v0.7.1   # OFAC SDN + non-SDN, CSL, BIS EL/MEU/UVL, 1260H, 889, FCC, UFLPA
   with: { path: . }
 ```
 
@@ -79,7 +79,7 @@ dated release and checking hashes: [docs/integration.md](docs/integration.md).
 ## Load it from Python or Go
 
 ```
-pip install "us-restricted-parties @ https://github.com/Mattbusel/us-restricted-parties/releases/download/v0.7.0/us_restricted_parties-0.7.0-py3-none-any.whl"
+pip install "us-restricted-parties @ https://github.com/Mattbusel/us-restricted-parties/releases/download/v0.7.1/us_restricted_parties-0.7.1-py3-none-any.whl"
 ```
 
 ```python
@@ -155,6 +155,8 @@ The daily GitHub Action (`.github/workflows/build.yml`) runs exactly this and pu
 ## Ownership beyond the list
 
 The lists name parents and a few subsidiaries. The US companies that actually sign contracts and receive federal money are often several layers down. The [Tensorust Ontology](https://tensorust.com) expands each listed parent through state business registries, SEC subsidiary lists and FCC ownership filings, and scores federal awards and purchases against these lists. That expanded feed is a paid product; this one is free.
+
+Premium (paid, optional): the same files with LEI/UEI/EIN/CIK identifiers and the companies under listed parties: https://tensorust.com/restricted-parties
 
 ## License
 
