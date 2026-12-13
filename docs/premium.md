@@ -4,6 +4,12 @@ This feed is free and stays free: same URLs, same files, same daily build, CC BY
 paid feed built on top of it, for screens that have to catch the companies under the listed parties. Plans, trial and
 terms: <https://tensorust.com/restricted-parties>.
 
+Self-serve by card at <https://tensorust.com/restricted-parties/checkout>:
+
+- Screening key, $49/mo billed yearly ($588): the screen API below with the premium rows, fair use 500 businesses a
+  month. For a small exporter or a reseller that screens its own counterparties.
+- Full feed, $499/mo (or $4,990/yr): the premium files below, the change feed, history and the screen API.
+
 ## What it adds
 
 - Identifiers on listed records: LEI, UEI, EIN, SEC CIK and FCC FRN where public records have them, as Senzing

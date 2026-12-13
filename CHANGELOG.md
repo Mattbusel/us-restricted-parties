@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.7.2 (2026-12-13)
+
+The data files, their URLs, `manifest.json`, the attached `CHANGES.md` and the daily build's data steps are unchanged.
+Watchman's own Senzing loader (`pkg/sources/senzing.ReadEntities`) parses every list and affiliates file of release
+data-2026-12-12 with one named entity per line.
+
+- The premium line in the CLI summary, `coverage` text, the coverage Action's step summary and `tools/check_names.py`
+  now names the two self-serve plans (screening key $49/mo billed yearly, full feed $499/mo) and ends with the checkout
+  URL, https://tensorust.com/restricted-parties/checkout. Data output (`--json`, `--format jsonl/csv/ftm`) is unchanged.
+- Each data release's description ends with the same line (`tools/release_notes.py`). It is not written into
+  `CHANGES.md` or any data file.
+
 ## 0.7.1 (2026-12-07)
 
 The data files, their URLs and the daily build are unchanged.

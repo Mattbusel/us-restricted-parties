@@ -252,7 +252,7 @@ class Offline(unittest.TestCase):
         with redirect_stdout(buf):
             load.main(['--feed', FEED])
         self.assertIn('total                6 records', buf.getvalue())
-        self.assertIn('tensorust.com/restricted-parties', buf.getvalue().splitlines()[-1])
+        self.assertIn('tensorust.com/restricted-parties/checkout', buf.getvalue().splitlines()[-1])
 
     def test_data_output_has_no_premium_line(self):
         for fmt in ('jsonl', 'csv', 'ftm'):

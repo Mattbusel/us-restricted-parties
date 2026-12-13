@@ -71,8 +71,11 @@ jobs:
           # from a release had no records in that build.
           files=$(find dist -maxdepth 1 -type f -size +0c \( -name '*.jsonl' -o -name all.csv -o -name manifest.json -o -name CHANGES.md \
             -o -name affiliates.ftm.json -o -name affiliates.manifest.json \) | sort)
+          # The release description is CHANGES.md plus one line naming the optional premium feed (tools/release_notes.py).
+          # The attached CHANGES.md and every data file are unchanged by it.
+          python tools/release_notes.py dist/CHANGES.md > release-notes.md
           gh release create "$tag" $files \
-            --repo "$GITHUB_REPOSITORY" --title "Lists as of $day" --notes-file dist/CHANGES.md --latest
+            --repo "$GITHUB_REPOSITORY" --title "Lists as of $day" --notes-file release-notes.md --latest
           echo "released=true" >> "$GITHUB_OUTPUT"
       # Mirrors the lists to huggingface.co/datasets/tensorust/us-restricted-parties (parquet split per list plus the
       # Senzing files). hf_publish.py uploads only when the dataset does not already hold these lists, so this also
