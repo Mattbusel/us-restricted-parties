@@ -273,7 +273,7 @@ class Cli(unittest.TestCase):
         code, out = self.cli(str(FIX / "feed"), str(FIX / "csl"), "--sources", str(FIX / "sources.json"))
         self.assertEqual(code, 0, out)
         self.assertIn("PASS", out)
-        self.assertTrue(out.rstrip().endswith("https://tensorust.com/restricted-parties/checkout"), out[-200:])
+        self.assertRegex(out.rstrip(), r"https://tensorust\.com/restricted-parties/checkout\?src=(cli|action)$")
 
     def test_bad_input(self):
         code, _ = self.cli(str(FIX / "nope"), "--sources", str(FIX / "sources.json"))

@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.8.0 (2026-12-14)
+
+The data files, their URLs, `manifest.json`, the daily build and the CC BY 4.0 data license are unchanged. The loader
+still needs no key and makes no call it did not make before.
+
+- `us_restricted_parties.premium`: a standard-library client for the optional paid screening API
+  (`https://feed.tensorust.com/v1/`), key from `US_RESTRICTED_PARTIES_KEY`. `screen()` (batch, scored matches with the
+  reasons: aliases, Cyrillic and Greek transliteration, legal forms, misspellings), `as_of()` (was the entity listed on a
+  date, with an Ed25519-signed evidence record), `exposure()` (OFAC 50 Percent Rule and BIS Affiliates Rule exposure
+  through ownership chains, path shown), `watch()` / `alerts()` (watchlist and new hits since a cursor).
+- `us-restricted-parties screen NAME...`, `--csv FILE [--out FILE]`, `--as-of YYYY-MM-DD`, `--exposure`: the same calls
+  from the command line. Exit 0 all clear, 1 a hit or review, 2 no key or an API error. Without a key it sends nothing
+  and prints where to get one.
+- The premium line names what the paid API adds and its checkout link says where it was printed (`?src=cli`,
+  `?src=action` in the coverage Action, `?src=release` in release notes). Data output is unchanged.
+
 ## 0.7.2 (2026-12-13)
 
 The data files, their URLs, `manifest.json`, the attached `CHANGES.md` and the daily build's data steps are unchanged.

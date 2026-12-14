@@ -12,15 +12,26 @@ Self-serve by card at <https://tensorust.com/restricted-parties/checkout>:
 
 ## What it adds
 
-- Identifiers on listed records: LEI, UEI, EIN, SEC CIK and FCC FRN where public records have them, as Senzing
-  `IDENTIFIERS` (`TRUSTED_ID_TYPE` / `TRUSTED_ID_NUMBER`), which Watchman reads as government IDs.
-- Rows for companies under a listed party, in the same list file, marked `LISTED: false` with a `RELATIONSHIPS` pointer
-  to the listed record: companies it owns or controls (OFAC 50 Percent Rule and BIS Affiliates Rule, proof path from
-  GLEIF Level 2), US subsidiaries by USAspending parent, and US companies registered under the listed name.
-- `ALSO_ON`: the same entity on OFAC's SDN or Non-SDN CMIC list.
-- A change feed with Federal Register documents from the agencies that keep these lists while they are on the public
-  inspection desk, usually the day before they publish, and the history of every record since the first release.
-- A screen API and an SLA.
+- Point-in-time screening: was an entity on any of these lists on a given date, answered from every data release since
+  the first one, with an evidence record per hit (list, entry as it stood, when it entered and left, release hashes),
+  hashed and signed with Ed25519. A removed entry is gone from today's files; only the recorded history shows it.
+- Ownership exposure: OFAC 50 Percent Rule and BIS Affiliates Rule arithmetic through known ownership chains (aggregate
+  shares of listed and covered owners, indirect holdings), with the path from the listed party and the source of each
+  share. Control without ownership is reported as such and never counted as covered.
+- Matching: aliases, Cyrillic and Greek transliteration, legal forms in several languages, misspellings and stated
+  acronyms, each hit scored with the reasons for the score; batch screening from CSV or JSON.
+- Watchlist monitoring: register counterparties, then pull new hits since a cursor (list changes, new companies under a
+  watched entity, Federal Register documents on the public inspection desk that name one).
+- Identifiers on listed records (LEI, UEI, EIN, SEC CIK, FCC FRN) and rows for companies under listed parties in the
+  same list files, marked `LISTED: false` with a `RELATIONSHIPS` pointer to the listed record.
+
+From Python or the command line (`pip install us-restricted-parties`, key in `US_RESTRICTED_PARTIES_KEY`):
+
+```
+us-restricted-parties screen "Hikvison Digital Technology" "Sistema Finans"
+us-restricted-parties screen --csv vendors.csv --out results.csv
+us-restricted-parties screen --as-of 2026-12-01 "Hikvision"
+```
 
 ## Switching
 

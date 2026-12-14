@@ -927,8 +927,10 @@ _MARK = {"ok": "ok", "declared": "declared", "missing": "MISSING", "stale": "STA
 
 
 def _premium_note() -> str:
-    from . import PREMIUM_NOTE
-    return PREMIUM_NOTE
+    from . import CHECKOUT_URL, PREMIUM_NOTE
+    # The checkout link says where it was printed (the coverage Action or the CLI); nothing else is sent anywhere.
+    src = "action" if os.environ.get("GITHUB_ACTIONS") == "true" else "cli"
+    return PREMIUM_NOTE.replace(CHECKOUT_URL, f"{CHECKOUT_URL}?src={src}")
 
 
 def render_text(rep: Report) -> str:

@@ -38,7 +38,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Dict, Iterable, Iterator, List, Optional
 
-__version__ = "0.7.2"
+__version__ = "0.8.0"
 
 __all__ = [
     "__version__", "REPO", "LATEST", "RELEASES", "LISTS", "AFFILIATES", "CSV_FIELDS", "Record",
@@ -52,8 +52,9 @@ RELEASES = REPO + "/releases/download/"
 # One line after the human-readable outputs (summary, coverage text, the Action's step summary) and at the end of each
 # data release's notes (tools/release_notes.py), never in data output or in any data file.
 CHECKOUT_URL = "https://tensorust.com/restricted-parties/checkout"
-PREMIUM_NOTE = ("Premium (optional, paid): companies these parties own, from their own SEC filings with share and proof; "
-                "LEI/UEI/EIN/CIK; screening API. Screening key $49/mo billed yearly, full feed $499/mo: " + CHECKOUT_URL)
+PREMIUM_NOTE = ("Premium (optional, paid): was it listed on date D, with signed evidence; OFAC 50% / BIS Affiliates Rule "
+                "exposure through ownership chains, path shown; alias, transliteration and misspelling matches with reasons; "
+                "watchlist alerts; `us-restricted-parties screen`. Screening key $49/mo billed yearly, full feed $499/mo: " + CHECKOUT_URL)
 LISTS = ("us_dod_1260h", "us_far_889", "us_fcc_covered", "us_dhs_uflpa", "us_biosecure")
 # Derived feed: companies listed parties own or control (docs/affiliates.md). Screen against
 # "affiliates.covered"; "affiliates.review" is control without a 50 percent share.
@@ -323,6 +324,9 @@ _AUTHORITY = {
 
 def main(argv: Optional[List[str]] = None) -> int:
     args_in = sys.argv[1:] if argv is None else list(argv)
+    if args_in[:1] == ["screen"]:  # us-restricted-parties screen NAME...: the paid screening API, see us_restricted_parties.premium
+        from . import premium
+        return premium.main(args_in[1:])
     if args_in[:1] == ["coverage"]:  # us-restricted-parties coverage PATH...: see us_restricted_parties.coverage
         from . import coverage
         return coverage.main(args_in[1:])
@@ -352,7 +356,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         for ds, n in sorted(counts.items()):
             print(f"{ds:<16} {n:>5} records", file=out)
         print(f"{'total':<16} {len(recs):>5} records", file=out)
-        print(PREMIUM_NOTE, file=out)
+        print(PREMIUM_NOTE.replace(CHECKOUT_URL, CHECKOUT_URL + "?src=cli"), file=out)
     elif args.format == "jsonl":
         for r in recs:
             out.write(json.dumps(r, ensure_ascii=False) + "\n")
