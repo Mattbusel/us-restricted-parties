@@ -23,7 +23,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from typing import Any, Dict, Iterable, List, Optional, Union
+from typing import Any, Dict, Iterable, List, Optional, Union, cast
 
 API = "https://feed.tensorust.com/v1/"
 KEY_ENV = "US_RESTRICTED_PARTIES_KEY"
@@ -79,41 +79,41 @@ def screen(names: Iterable[Union[str, Dict[str, Any]]], key: Optional[str] = Non
     """Screen names (or dicts with name, reference, country): decision hit/review/clear per row, scored matches with
     the reasons for each score (aliases, transliteration, legal forms, spelling), and ownership exposure with the path."""
     rows = [{"name": n} if isinstance(n, str) else dict(n) for n in names]
-    return _call("POST", "screen/batch", key, {"threshold": threshold}, {"entities": rows})
+    return cast(Dict[str, Any], _call("POST", "screen/batch", key, {"threshold": threshold}, {"entities": rows}))
 
 
 def screen_csv(csv_text: str, key: Optional[str] = None, threshold: Optional[float] = None) -> str:
     """Screen a CSV (header with a name column; optional reference, country) and return the CSV answer."""
-    return _call("POST", "screen/batch", key, {"format": "csv", "threshold": threshold}, csv_text.encode("utf-8"), "text/csv", raw=True)
+    return cast(str, _call("POST", "screen/batch", key, {"format": "csv", "threshold": threshold}, csv_text.encode("utf-8"), "text/csv", raw=True))
 
 
 def as_of(name: str, date: str, key: Optional[str] = None) -> Dict[str, Any]:
     """Was the entity on any list on ``date`` (YYYY-MM-DD)? One sealed evidence record per hit (list, entry as it stood,
     dates, release hashes, Ed25519 signature; public key at API + "evidence-key")."""
-    return _call("GET", "as-of", key, {"name": name, "date": date})
+    return cast(Dict[str, Any], _call("GET", "as-of", key, {"name": name, "date": date}))
 
 
 def exposure(name: str, key: Optional[str] = None) -> Dict[str, Any]:
     """OFAC 50 Percent Rule and BIS Affiliates Rule exposure through known ownership chains, with the path."""
-    return _call("GET", "exposure", key, {"name": name})
+    return cast(Dict[str, Any], _call("GET", "exposure", key, {"name": name}))
 
 
 def watch(entities: Iterable[Union[str, Dict[str, Any]]], key: Optional[str] = None) -> Dict[str, Any]:
     """Add entities to the key's watchlist; returns each one's baseline screen."""
-    return _call("POST", "watchlist", key, body={"entities": [{"name": e} if isinstance(e, str) else dict(e) for e in entities]})
+    return cast(Dict[str, Any], _call("POST", "watchlist", key, body={"entities": [{"name": e} if isinstance(e, str) else dict(e) for e in entities]}))
 
 
 def watchlist(key: Optional[str] = None) -> Dict[str, Any]:
-    return _call("GET", "watchlist", key)
+    return cast(Dict[str, Any], _call("GET", "watchlist", key))
 
 
 def unwatch(ids: Iterable[Union[int, str]], key: Optional[str] = None) -> Dict[str, Any]:
-    return _call("DELETE", "watchlist", key, {"id": ",".join(str(i) for i in ids)})
+    return cast(Dict[str, Any], _call("DELETE", "watchlist", key, {"id": ",".join(str(i) for i in ids)}))
 
 
 def alerts(cursor: int = 0, key: Optional[str] = None, limit: int = 500) -> Dict[str, Any]:
     """New hits on the watchlist since ``cursor``; keep ``next_cursor`` for the next call."""
-    return _call("GET", "alerts", key, {"cursor": cursor, "limit": limit})
+    return cast(Dict[str, Any], _call("GET", "alerts", key, {"cursor": cursor, "limit": limit}))
 
 
 def main(argv: Optional[List[str]] = None) -> int:
