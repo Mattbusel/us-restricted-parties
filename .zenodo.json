@@ -31,6 +31,7 @@
   "related_identifiers": [
     {"identifier": "https://github.com/Mattbusel/us-restricted-parties/releases/latest", "relation": "isSupplementedBy", "resource_type": "dataset", "scheme": "url"},
     {"identifier": "https://tensorust.com/intelligence/#banned-vendor-exposure", "relation": "isSupplementedBy", "resource_type": "dataset", "scheme": "url"},
+    {"identifier": "https://tensorust.com/restricted-parties?utm_source=zenodo&utm_medium=record&channel=zenodo", "relation": "isSupplementedBy", "resource_type": "software", "scheme": "url"},
     {"identifier": "https://tensorust.com/datasets/exposure-ledger/", "relation": "isSourceOf", "resource_type": "dataset", "scheme": "url"},
     {"identifier": "https://www.federalregister.gov/", "relation": "isDerivedFrom", "scheme": "url"},
     {"identifier": "https://www.ecfr.gov/current/title-48/section-52.204-25", "relation": "isDerivedFrom", "scheme": "url"},

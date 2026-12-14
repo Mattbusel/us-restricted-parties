@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this, please cite it as below."
+type: dataset
+title: "US Restricted Parties: DoD 1260H, Section 889, FCC Covered List, UFLPA and BIOSECURE (Senzing JSON Lines)"
+authors:
+  - name: "Tensorust LLC"
+doi: "10.5281/zenodo.24268632"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24268632"
+    description: "Concept DOI on Zenodo: resolves to the latest version; each release also has its own version DOI."
+repository-code: "https://github.com/Mattbusel/us-restricted-parties"
+url: "https://github.com/Mattbusel/us-restricted-parties/releases/latest"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - "restricted parties"
+  - "sanctions screening"
+  - "export controls"
+  - "Section 1260H"
+  - "Chinese military companies"
+  - "Section 889"
+  - "FAR 52.204-25"
+  - "FCC Covered List"
+  - "UFLPA"
+  - "forced labor"
+  - "BIOSECURE"
+  - "research security"
+  - "supply chain risk"
+  - "Senzing"
+  - "entity resolution"
+  - "watchman"
+  - "KYC"
+  - "open data"
