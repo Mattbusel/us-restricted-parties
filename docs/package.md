@@ -7,11 +7,10 @@ sources, plus the derived affiliates (companies those parties own 50 percent or 
 standard-library module, Python 3.9+, typed, no dependencies.
 
 ```
-pip install "us-restricted-parties @ https://github.com/Mattbusel/us-restricted-parties/releases/download/v0.7.0/us_restricted_parties-0.7.0-py3-none-any.whl"
+pip install us-restricted-parties
 ```
 
-(`pip install us-restricted-parties` once the package is on PyPI. Or copy `src/us_restricted_parties/__init__.py`
-into your project as `us_restricted_parties.py`.)
+(Or copy `src/us_restricted_parties/__init__.py` into your project as `us_restricted_parties.py`.)
 
 ```python
 from us_restricted_parties import latest_release, load, names, verdicts
@@ -41,3 +40,18 @@ us-restricted-parties coverage path/to/screening-tool
 
 See [docs/coverage.md](https://github.com/Mattbusel/us-restricted-parties/blob/main/docs/coverage.md) and the GitHub
 Action `Mattbusel/us-restricted-parties@v0.7.0`.
+
+## MCP server
+
+`us-restricted-parties mcp` (or `uvx us-restricted-parties mcp`, no install) runs an MCP server on stdio, so an AI
+agent can screen company names against the five lists and the affiliates. Tools: `screen_names` (up to 200 names per
+call; each hit with its list, record id, matched name, parent and source document), `list_status` (release, record
+counts, build time) and `get_record`. Claude Desktop / Claude Code / Cursor config:
+
+```json
+{"mcpServers": {"us-restricted-parties": {"command": "uvx", "args": ["us-restricted-parties", "mcp"]}}}
+```
+
+`URP_RELEASE` pins a data release, `URP_CACHE_DIR` keeps the files between runs, `URP_FEED` reads a local all.jsonl.
+
+<!-- mcp-name: com.tensorust/us-restricted-parties -->

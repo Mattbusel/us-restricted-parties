@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.1 (2026-12-14)
+
+The data files, their URLs, `manifest.json` and the daily build are unchanged.
+
+- `us-restricted-parties mcp`: an MCP server on stdio (standard library only) for AI agents. `screen_names` checks up
+  to 200 company names against DoD 1260H, Section 889, the FCC Covered List, UFLPA, BIOSECURE and the affiliates
+  (case-, accent-, punctuation- and legal-suffix-insensitive; exact or all-words matches); `list_status` and
+  `get_record`. Listed in the official MCP Registry as `com.tensorust/us-restricted-parties`.
+
 ## 0.8.0 (2026-12-14)
 
 The data files, their URLs, `manifest.json`, the daily build and the CC BY 4.0 data license are unchanged. The loader

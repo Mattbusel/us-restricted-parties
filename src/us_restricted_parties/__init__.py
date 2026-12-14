@@ -9,6 +9,7 @@ us_restricted_parties``):
     us-restricted-parties --format ftm > restricted.ftm.jsonl     # FollowTheMoney entities
     us-restricted-parties --feed dist/all.jsonl    # a local file instead of the latest release
     us-restricted-parties --list affiliates.covered --release data-2026-11-17-2241 --verify
+    us-restricted-parties mcp                      # MCP server on stdio: screen names from an AI agent
 
 As a module:
 
@@ -38,7 +39,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Dict, Iterable, Iterator, List, Optional
 
-__version__ = "0.8.0"
+__version__ = "0.8.1"
 
 __all__ = [
     "__version__", "REPO", "LATEST", "RELEASES", "LISTS", "AFFILIATES", "CSV_FIELDS", "Record",
@@ -327,6 +328,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args_in[:1] == ["screen"]:  # us-restricted-parties screen NAME...: the paid screening API, see us_restricted_parties.premium
         from . import premium
         return premium.main(args_in[1:])
+    if args_in[:1] == ["mcp"]:  # us-restricted-parties mcp: MCP server on stdio, see us_restricted_parties.mcp
+        from . import mcp
+        return mcp.serve(args_in[1:])
     if args_in[:1] == ["coverage"]:  # us-restricted-parties coverage PATH...: see us_restricted_parties.coverage
         from . import coverage
         return coverage.main(args_in[1:])
