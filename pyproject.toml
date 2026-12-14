@@ -33,6 +33,7 @@ Documentation = "https://github.com/Mattbusel/us-restricted-parties/blob/main/do
 Changelog = "https://github.com/Mattbusel/us-restricted-parties/blob/main/CHANGELOG.md"
 Issues = "https://github.com/Mattbusel/us-restricted-parties/issues"
 Data = "https://github.com/Mattbusel/us-restricted-parties/releases/latest"
+"Premium feed" = "https://feed.tensorust.com/?channel=urp-pypi&utm_source=urp-pypi"
 
 [tool.hatch.version]
 path = "src/us_restricted_parties/__init__.py"
