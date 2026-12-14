@@ -104,7 +104,7 @@ jobs:
             echo "KAGGLE_KEY secret not set; Kaggle mirror skipped." | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          pip install --quiet kaggle
+          pip install --quiet kaggle six
           mkdir -p kg
           PYTHONPATH=src python -m us_restricted_parties --feed dist/all.jsonl --format csv > kg/us_restricted_parties.csv
           if [ -s dist/affiliates.senzing.jsonl ]; then
