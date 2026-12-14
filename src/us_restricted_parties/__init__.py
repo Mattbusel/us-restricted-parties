@@ -39,7 +39,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Dict, Iterable, Iterator, List, Optional
 
-__version__ = "0.8.2"
+__version__ = "0.8.3"
 
 __all__ = [
     "__version__", "REPO", "LATEST", "RELEASES", "LISTS", "AFFILIATES", "CSV_FIELDS", "Record",
@@ -343,8 +343,25 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--cache-dir", help="keep release files here and reuse them (pinned releases never change)")
     ap.add_argument("--latest-release", action="store_true", help="print the latest data release tag and exit")
     ap.add_argument("--format", choices=("summary", "jsonl", "csv", "ftm"), default="summary")
+    ap.add_argument("--out", help="write to this file (UTF-8) instead of standard output")
     args = ap.parse_args(args_in)
-    out = sys.stdout
+    if args.out:
+        out: Any = open(args.out, "w", encoding="utf-8", newline="")
+        try:
+            return _emit(args, out)
+        finally:
+            out.close()
+    # Names carry Chinese, Cyrillic and accented characters: data output is UTF-8 whatever the console code page
+    # (Windows consoles and redirects default to cp1252 without PYTHONUTF8).
+    if hasattr(sys.stdout, "reconfigure") and (sys.stdout.encoding or "").lower().replace("-", "") != "utf8":
+        try:
+            sys.stdout.reconfigure(encoding="utf-8")
+        except (ValueError, OSError):
+            pass
+    return _emit(args, sys.stdout)
+
+
+def _emit(args: argparse.Namespace, out: Any) -> int:
     try:
         if args.latest_release:
             print(latest_release(), file=out)

@@ -83,3 +83,19 @@ class PremiumClient(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Utf8Output(unittest.TestCase):
+    """CSV and JSON Lines output is UTF-8 even on a Windows code page (no PYTHONUTF8)."""
+
+    def test_out_file_is_utf8(self):
+        import tempfile
+        d = tempfile.mkdtemp()
+        feed = os.path.join(d, "f.jsonl")
+        with open(feed, "w", encoding="utf-8") as f:
+            f.write(json.dumps({"DATA_SOURCE": "US_RESTRICTED_AFFILIATES", "RECORD_ID": "lei:X", "NAME_ORG": "Sistema Finance",
+                                "NAMES": [{"NAME_TYPE": "ALIAS", "NAME_ORG": "АО Система Финанс"}]}, ensure_ascii=False) + "\n")
+        out = os.path.join(d, "o.csv")
+        self.assertEqual(main(["--feed", feed, "--format", "csv", "--out", out]), 0)
+        with open(out, encoding="utf-8") as f:
+            self.assertIn("АО Система Финанс", f.read())

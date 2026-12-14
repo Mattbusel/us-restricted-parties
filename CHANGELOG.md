@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.3 (2026-12-14)
+
+The data files, their URLs, `manifest.json`, the daily build and the data license are unchanged.
+
+- CLI data output (`--format csv/jsonl/ftm`) no longer crashes on Windows without `PYTHONUTF8`: standard output is
+  switched to UTF-8 before writing (names carry Chinese, Cyrillic and accented characters; the console default, cp1252,
+  cannot encode them). New `--out FILE` writes UTF-8 to a file directly.
+
 ## 0.8.2 (2026-12-14)
 
 The data files, their URLs, `manifest.json`, the daily build and the data license are unchanged.
