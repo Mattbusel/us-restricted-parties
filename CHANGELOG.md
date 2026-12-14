@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.2 (2026-12-14)
+
+The data files, their URLs, `manifest.json`, the daily build and the data license are unchanged.
+
+- `us_restricted_parties.premium`: JSON returns are typed (`typing.cast`), so the package passes `mypy --strict` again
+  (0.8.0 and 0.8.1 ran correctly but failed the strict type check in CI). No behaviour change.
+
 ## 0.8.1 (2026-12-14)
 
 The data files, their URLs, `manifest.json` and the daily build are unchanged.
