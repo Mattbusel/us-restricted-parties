@@ -90,6 +90,29 @@ jobs:
           fi
           pip install --quiet "huggingface_hub>=0.24" "pyarrow>=15"
           python hf_publish.py --dist dist --repo tensorust/us-restricted-parties
+      # Mirrors each new release to kaggle.com/datasets/tensorust/us-restricted-parties (one CSV of the five lists, one
+      # of the affiliates, all.jsonl and manifest.json). Skipped until the KAGGLE_USERNAME and KAGGLE_KEY secrets exist.
+      - name: Mirror to Kaggle
+        if: steps.publish.outputs.released == 'true'
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          PYTHONUTF8: "1"
+        run: |
+          if [ -z "$KAGGLE_KEY" ]; then
+            echo "KAGGLE_KEY secret not set; Kaggle mirror skipped." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          pip install --quiet kaggle
+          mkdir -p kg
+          PYTHONPATH=src python -m us_restricted_parties --feed dist/all.jsonl --format csv > kg/us_restricted_parties.csv
+          if [ -s dist/affiliates.senzing.jsonl ]; then
+            PYTHONPATH=src python -m us_restricted_parties --feed dist/affiliates.senzing.jsonl --list affiliates --format csv > kg/affiliates.csv
+          fi
+          cp dist/all.jsonl dist/manifest.json kg/
+          echo '{"id": "tensorust/us-restricted-parties"}' > kg/dataset-metadata.json
+          kaggle datasets version -p kg -m "$(jq -r '.release // empty' dist/manifest.json 2>/dev/null || true) $(date -u +%Y-%m-%d)" \
+            || echo "::warning title=Kaggle mirror failed::kaggle datasets version exited $?"
       # Freshness heartbeat. Runs on every run, also when nothing changed, when an agency pull failed (the release then
       # keeps the previous file) and when an earlier step failed, and commits status.json to the `status` branch:
       # https://raw.githubusercontent.com/Mattbusel/us-restricted-parties/status/status.json (docs/status.md).
