@@ -1,8 +1,5 @@
 name: US restricted list coverage
-description: >-
-  Fail the job when a sanctions screen is missing a US restricted list (OFAC SDN and non-SDN, the trade.gov CSL,
-  BIS Entity List, MEU and Unverified List, DoD 1260H, Section 889, FCC Covered List, UFLPA, BIOSECURE once
-  published), runs on data older than the agency's last update, or loaded a list with empty names.
+description: 'Miss one list, miss everything: fail CI when 1260H, 889, FCC Covered or UFLPA data is absent, stale or empty'
 author: Tensorust LLC
 branding:
   icon: shield

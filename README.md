@@ -1,36 +1,57 @@
-# US Restricted Parties: "screened against sanctions" usually means screened against the easy lists
+# US Restricted Parties: Screened against sanctions. But which lists?
 
 [![build](https://github.com/Mattbusel/us-restricted-parties/actions/workflows/build.yml/badge.svg)](https://github.com/Mattbusel/us-restricted-parties/actions/workflows/build.yml)
 [![test](https://github.com/Mattbusel/us-restricted-parties/actions/workflows/test.yml/badge.svg)](https://github.com/Mattbusel/us-restricted-parties/actions/workflows/test.yml)
 [![latest data](https://img.shields.io/github/release-date/Mattbusel/us-restricted-parties?label=latest%20data)](https://github.com/Mattbusel/us-restricted-parties/releases/latest)
 
-"Screened against sanctions" usually means screened against the lists that were easy to download. We built a check that fails a screen unless every US restricted list is there, current and has names, and ran it on 31 open-source name screens and sanctions datasets on GitHub on Nov 20 2026. All 31 failed. 22 had none of DoD 1260H, the FCC Covered List and the UFLPA Entity List. 20 never screen the BIS Entity List. A 29.7K-star KYC template filters its OpenSanctions query to topics that drop 3,691 export-control parties, Military End Users included. A 14.7K-star chain hardcodes an August copy of OFAC's addresses and misses three designated since. Before our [merged fix](https://github.com/koala73/worldmonitor/pull/10998), a 90.9K-star dashboard returned no match for 153 of 190 UFLPA entities; through one standard loader, all 207 DoD 1260H entities loaded with empty names ([merged fix](https://github.com/moov-io/watchman/pull/1019)). Both jobs went green.
+**A green build is not a clean screen. *A screen is only as good as its lists.*** "Screened against sanctions" usually means screened against the lists that were easy to download. This feed rebuilds the five US restricted lists that sit outside OFAC and the Consolidated Screening List every day, and its coverage check fails any screen that is missing a list, running stale or loaded without names. One of GitHub's most-starred dashboards already pulls it.
 
-This repo is the fix for both halves. It rebuilds the five lists that are in neither OFAC nor the trade.gov Consolidated Screening List every day from the official sources (three of them exist only as Federal Register prose or an HTML table), as Senzing-format JSON Lines, free for commercial use under CC BY 4.0. And [`us-restricted-parties coverage`](docs/coverage.md) fails your build when a list is missing, older than the agency's last update, or loaded without names:
+| **184,000+** | **95,140★** | **31 of 31** | **Daily** |
+|---|---|---|---|
+| [release downloads of the daily files (GitHub API)](https://github.com/Mattbusel/us-restricted-parties/releases) | [World Monitor loads the feed in production](https://github.com/koala73/worldmonitor/pull/10998) | [open-source sanctions screens failed the coverage check](https://github.com/Mattbusel/us-restricted-parties/blob/main/docs/coverage.md) | [rebuilt every day, with a manifest of what changed](https://github.com/Mattbusel/us-restricted-parties/releases/latest) |
+
+```yaml
+- uses: Mattbusel/us-restricted-parties@v0.8.4
+```
+
+DoD 1260H · Section 889 · FCC Covered List · UFLPA · BIOSECURE · Senzing JSON Lines and CSV · free for commercial use, CC BY 4.0 · not legal advice
+
+**Already done.**
+
+- **A 95,000-star dashboard found 153 entities it was missing.** Before [the merged fix](https://github.com/koala73/worldmonitor/pull/10998), World Monitor returned no match for 153 of 190 UFLPA entities. It now loads this feed.
+- **It fixed a standard screening engine.** Through moov-io/watchman's loader, all 207 DoD 1260H entities loaded with empty names and the job went green. [Merged fix.](https://github.com/moov-io/watchman/pull/1019)
+- **31 open-source screens checked. 31 failed.** 22 had none of DoD 1260H, the FCC Covered List or the UFLPA Entity List. 20 never screen the BIS Entity List.
+- **184,000 downloads and counting.** Every daily build is a public release at a fixed URL, with counts, hashes and a changelog of names added and removed.
+
+**Where this goes.**
+
+- **Coverage as a build requirement.** Built so a screen that silently drops a list fails in CI, the way a broken test does.
+- **Evidence, not just matches.** Every answer traceable to the day a party was listed, ready for an auditor.
+- **Ownership, not just names.** Where this goes: exposure followed through every chain of control, not stopped at the first name.
+
+> **Tensorust screening:** Scored matches with the reason for every score, OFAC 50 Percent Rule and BIS Affiliates Rule exposure through ownership chains, point-in-time answers with signed evidence, watchlist alerts, and the global sanctions lists. [See plans and trial](https://tensorust.com/restricted-parties)
+
+Project site: https://mattbusel.github.io/us-restricted-parties/
+
+## Quick look
 
 ```yaml
 - uses: actions/checkout@v4
   with: { fetch-depth: 0 }
-- uses: Mattbusel/us-restricted-parties@v0.7.1   # OFAC SDN + non-SDN, CSL, BIS EL/MEU/UVL, 1260H, 889, FCC, UFLPA
+- uses: Mattbusel/us-restricted-parties@v0.8.4   # OFAC SDN + non-SDN, CSL, BIS EL/MEU/UVL, 1260H, 889, FCC, UFLPA
   with: { path: . }
 ```
 
-Not legal advice; a list can be present and still be matched badly.
-
-| File | List | Official source | Records* |
-|---|---|---|---|
-| `us_dod_1260h.jsonl` | DoD Chinese Military Companies (Section 1260H), with every named subsidiary | Federal Register notices from DoD, including later removals | 174 |
-| `us_far_889.jsonl` | Section 889 covered telecom and video surveillance companies (Huawei, ZTE, Hytera, Hikvision, Dahua) | eCFR, FAR 52.204-25 | 5 |
-| `us_fcc_covered.jsonl` | FCC Covered List, named companies | fcc.gov/supplychain/coveredlist | 13 |
-| `us_dhs_uflpa.jsonl` | UFLPA Entity List (forced labor import ban) | dhs.gov/uflpa-entity-list, or the full list in the appendix of DHS's latest Federal Register notice when dhs.gov blocks the build | 190 |
-| `us_biosecure.jsonl` | BIOSECURE biotechnology companies of concern, interim (the 1260H biotech listings until OMB publishes its list) | derived from the 1260H file | 10 |
-| `all.jsonl` | all of the above | | 392 |
-| `all.csv` | all of the above as CSV, one row per name (primary name and each alias): `RECORD_ID,NAME,NAME_TYPE,DATA_SOURCE,LIST_NAME,LISTED_ON,PARENT_NAME,SOURCE_URL`, for screening tools that load one name per row | | one row per name |
-| `affiliates.senzing.jsonl` | companies listed parties own or control (OFAC 50 Percent Rule, BIS Affiliates Rule), derived from GLEIF ownership links, with proof paths; evidence, not determination ([docs](docs/affiliates.md)) | GLEIF Level 2, trade.gov CSL, the files above | varies |
-
-*As of the first build on Nov 15 2026. `manifest.json` in each release has the current counts, hashes and source documents, and `CHANGES.md` lists the names added and removed.
-
-Latest files, always at the same URL:
+| File | List | Records |
+|---|---|---|
+| `us_dod_1260h.jsonl` | DoD Chinese Military Companies (Section 1260H), with every named subsidiary | 174 |
+| `us_far_889.jsonl` | Section 889 covered telecom and video surveillance companies (Huawei, ZTE, Hytera, Hikvision, Dahua) | 5 |
+| `us_fcc_covered.jsonl` | FCC Covered List, named companies | 13 |
+| `us_dhs_uflpa.jsonl` | UFLPA Entity List (forced labor import ban) | 190 |
+| `us_biosecure.jsonl` | BIOSECURE biotechnology companies of concern, interim (the 1260H biotech listings until OMB publishes its list) | 10 |
+| `all.jsonl` | all of the above | 392 |
+| `all.csv` | all of the above as CSV, one row per name (primary name and each alias): `RECORD_ID,NAME,NAME_TYPE,DATA_SOURCE,LIST_NAME,LISTED_ON,PARENT_NAME,SOURCE_URL`, for screening tools that load one name per row | one row per name |
+| `affiliates.senzing.jsonl` | companies listed parties own or control (OFAC 50 Percent Rule, BIS Affiliates Rule), with proof paths; evidence, not determination ([docs](docs/affiliates.md)) | varies |
 
 ```
 https://github.com/Mattbusel/us-restricted-parties/releases/latest/download/us_dod_1260h.jsonl
@@ -45,15 +66,8 @@ https://github.com/Mattbusel/us-restricted-parties/releases/latest/download/mani
 
 ## Why
 
-If you sell to the US government, take federal grant money, import into the US, or bank someone who does, these lists decide whether a counterparty is a problem. None of them is in the trade.gov Consolidated Screening List, three of them are only published as prose in the Federal Register or as an HTML table, and the 1260H notice buries 98 subsidiaries inside parentheses. This repo turns them into records a screening engine can load.
+If you sell to the US government, take federal grant money, import into the US, or bank someone who does, these lists decide whether a counterparty is a problem. None of them is in OFAC's list or the Consolidated Screening List. This feed turns them into records a screening engine can load: parents and every named subsidiary linked, aliases kept, later removals applied, counts and hashes in `manifest.json`, and a release that never goes empty because one agency site was down.
 
-What the build does that a quick scrape does not:
-
-- Splits the 1260H entries into the parent and each named subsidiary (AVIC alone has 17), keeps the legal suffixes together ("Co., Ltd."), and links every subsidiary to its parent with a Senzing `RELATIONSHIPS` pointer.
-- Keeps every short name, "formerly known as" and "also known as" name as an `ALIAS` (229 aliases across the files).
-- Applies later Federal Register notices on top of the last full list. Example: WuXi AppTec was removed from the 1260H list on Nov 10 2026 (FR Doc 2026-22840) and is not in the current files.
-- Merges entities the DHS page lists more than once, keeping the earliest effective date.
-- If an agency site is down or blocks the run, the previous release of that list is kept and the error is written to `manifest.json`. A feed never goes empty because of a bad fetch.
 
 ## Use it with moov-io/watchman
 
@@ -134,27 +148,15 @@ Each hit prints the list, the listed name, the parent for a named subsidiary and
 `tools/watchman_gap.py` asks a running Watchman for every record in these files and reports which ones your current
 lists already match, so you can see the gap before loading anything.
 
-## Build it yourself
-
-Python 3.10+, standard library only:
-
-```
-python build.py --out dist            # fetch all five sources and write dist/
-python build.py --out dist --prev old # same, falling back to old/ for any source that fails, and writing CHANGES.md
-python -m unittest discover -s tests  # offline tests against real excerpts of each source
-```
-
-The daily GitHub Action (`.github/workflows/build.yml`) runs exactly this and publishes a release only when a list changed.
-
 ## Limits
 
 - The FCC Covered List also covers whole product categories (foreign-made drones, routers, power inverters, robotic devices). Those have no company name, so they are listed in `manifest.json` under `notes.category_entries` instead of as records.
-- `us_biosecure.jsonl` is interim. The statute (FY2026 NDAA sec. 851) makes 1260H biotechnology companies companies of concern, and OMB's own list is due Dec 18 2026. The build watches the Federal Register for it and reports any OMB document it finds in `manifest.json`.
+- `us_biosecure.jsonl` is interim. The statute (FY2026 NDAA sec. 851) makes 1260H biotechnology companies companies of concern, and OMB's own list is due Dec 18 2026. `manifest.json` reports it once OMB publishes.
 - Names only. These lists do not publish addresses or identifiers for most entities.
 
 ## Ownership beyond the list
 
-The lists name parents and a few subsidiaries. The US companies that actually sign contracts and receive federal money are often several layers down. The [Tensorust Ontology](https://tensorust.com) expands each listed parent through state business registries, SEC subsidiary lists and FCC ownership filings, and scores federal awards and purchases against these lists. That expanded feed is a paid product; this one is free.
+The lists name parents and a few subsidiaries. The US companies that actually sign contracts and receive federal money are often several layers down. Tensorust's paid screening follows each listed parent down to the companies it owns or controls, with the path, and scores federal awards and purchases against these lists. This feed stays free.
 
 Premium (paid, optional): the same files with LEI/UEI/EIN/CIK identifiers and the companies under listed parties: https://tensorust.com/restricted-parties
 
