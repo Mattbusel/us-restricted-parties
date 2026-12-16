@@ -80,20 +80,27 @@ def card(manifest):
     built = manifest['built_at'][:10]
     total = sum(m['records'] for m in lists.values())
     y = ['---', 'license: cc-by-4.0',
-         'pretty_name: "US Restricted Parties: 1260H, Section 889, FCC Covered List, UFLPA, BIOSECURE"',
+         'pretty_name: "Every US Banned-Vendor List, Daily: 1260H, 889, FCC Covered, UFLPA, BIOSECURE"',
          'language:', '- en',
          'tags:'] + [f'- {t}' for t in ('sanctions', 'compliance', 'kyc', 'entity-resolution', 'senzing', 'watchman',
-                                         'uflpa', 'export-controls', 'supply-chain', 'government-data', 'tensorust')] + [
+                                         'uflpa', 'export-controls', 'supply-chain', 'government-data', 'tensorust',
+                                         'restricted-parties', 'denied-party-screening', 'vendor-screening',
+                                         'procurement', 'third-party-risk', 'section-889', 'fcc-covered-list')] + [
          'size_categories:', '- n<1K' if total < 1000 else '- 1K<n<10K',
          'configs:', '- config_name: default', '  data_files:']
     for key in lists:
         y += [f'  - split: {key}', f'    path: data/{key}.parquet']
     y += ['- config_name: all', '  data_files:', '  - split: train', '    path: data/*.parquet', '---', '']
 
-    b = ['# US Restricted Parties', '',
-         'The US government lists that ban a company from federal contracts, grants, networks or imports, rebuilt '
-         'every day straight from the agency sources and kept as one clean table per list. Every entity has its '
-         'aliases, the parent the agency names, the date it was listed and the exact sentence it came from.', '',
+    b = ['# Every US Banned-Vendor List, Clean and Daily', '',
+         '**Know before you pay a banned vendor. One table per list, every alias, every named parent, the exact '
+         'sentence the government printed.**', '',
+         'The US government lists that ban a company from federal contracts, grants, networks or imports '
+         '(Section 1260H, Section 889, the FCC Covered List, UFLPA and BIOSECURE), rebuilt every day and kept as one '
+         'clean table per list, free under CC BY 4.0. The feed already ships inside World Monitor and is documented '
+         'as a source in moov-io/watchman.', '',
+         f'**Screen your vendors, not just the names on the list:** [ownership-expanded screening]({AUDIT}) finds the '
+         f'US subsidiaries that sign the contracts several layers down. [Free exposure lookups]({EXPOSURE}).', '',
          f'Lists as of **{built}** ({total} records). A GitHub Action re-reads the sources daily at '
          f'[{GITHUB.split("github.com/")[1]}]({GITHUB}) and this dataset is updated the same run whenever a list '
          'changes.', '',
@@ -144,10 +151,10 @@ def card(manifest):
           'The agencies name parents and a few subsidiaries. The US companies that sign the contracts and receive '
           'the federal money are often several layers down, under other names. These splits are the raw public lists '
           'only.', '',
-          f'- **Ownership-expanded feed**: every listed parent expanded through state business registries, SEC '
-          f'subsidiary lists and FCC ownership filings, through the [Tensorust Ontology and Data API]({PAID_FEED}).',
-          f'- **Exposure evidence files**: which federal awards and purchases pay a listed vendor, with the source '
-          f'records for each hit, from $2,500. Free ledger and lookups at [{EXPOSURE.split("//")[1]}]({EXPOSURE}).',
+          f'- **Ownership-expanded feed**: every listed parent expanded down its ownership chain to the US '
+          f'subsidiaries, affiliates and licensees under other names, through the [Tensorust Ontology and Data API]({PAID_FEED}).',
+          f'- **Exposure evidence files**: which federal awards and purchases pay a listed vendor, with the evidence '
+          f'for each hit. Free ledger and lookups at [{EXPOSURE.split("//")[1]}]({EXPOSURE}).',
           f'- **Compliance Audit and Watch**: your own awards, vendors or suppliers screened against every list, '
           f'with quarterly re-screens, from $25,000 ([details]({AUDIT})).', '',
           '## License and credit', '',
