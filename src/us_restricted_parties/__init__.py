@@ -39,7 +39,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Dict, Iterable, Iterator, List, Optional
 
-__version__ = "0.8.3"
+__version__ = "0.8.4"
 
 __all__ = [
     "__version__", "REPO", "LATEST", "RELEASES", "LISTS", "AFFILIATES", "CSV_FIELDS", "Record",

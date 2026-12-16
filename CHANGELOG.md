@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.4 (2026-12-16)
+
+Metadata and docs only. The data files, their URLs, `manifest.json`, the daily build, the data license and the package behaviour are unchanged.
+
+- New project site: https://mattbusel.github.io/us-restricted-parties/ ("Screened against sanctions. But which lists?"), with the install box, linked proof numbers and structured data, and a new social preview card.
+- PyPI links: the homepage is the project site; new Source and Screening plans links.
+
 ## 0.8.3 (2026-12-14)
 
 The data files, their URLs, `manifest.json`, the daily build and the data license are unchanged.

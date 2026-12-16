@@ -17,6 +17,8 @@ classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
   "Intended Audience :: Financial and Insurance Industry",
+  "Intended Audience :: Legal Industry",
+  "Topic :: Security",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3 :: Only",
   "Topic :: Office/Business :: Financial",
@@ -28,7 +30,9 @@ dependencies = []
 us-restricted-parties = "us_restricted_parties:main"
 
 [project.urls]
-Homepage = "https://github.com/Mattbusel/us-restricted-parties"
+Homepage = "https://mattbusel.github.io/us-restricted-parties/"
+Source = "https://github.com/Mattbusel/us-restricted-parties"
+"Screening plans" = "https://tensorust.com/restricted-parties?channel=urp-pypi&utm_source=urp-pypi"
 Documentation = "https://github.com/Mattbusel/us-restricted-parties/blob/main/docs/integration.md"
 Changelog = "https://github.com/Mattbusel/us-restricted-parties/blob/main/CHANGELOG.md"
 Issues = "https://github.com/Mattbusel/us-restricted-parties/issues"
