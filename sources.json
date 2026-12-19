@@ -1,6 +1,6 @@
 {
  "errors": {},
- "generated_at": "2026-12-18T12:40:54Z",
+ "generated_at": "2026-12-19T12:00:53Z",
  "lists": {
   "biosecure": {
    "basis": "OMB has not published its list (due Dec 18 2026)",
@@ -11,7 +11,7 @@
   "bis_entity": {
    "basis": "CSL sources_used: Entity List (EL) - Bureau of Industry and Security",
    "source": "https://data.trade.gov/downloadable_consolidated_screening_list/v1/consolidated.json",
-   "updated": "2026-12-14T20:54:46Z"
+   "updated": "2026-12-18T20:10:07Z"
   },
   "bis_meu": {
    "basis": "CSL sources_used: Military End User (MEU) List - Bureau of Industry and Security",
@@ -26,7 +26,7 @@
   "csl": {
    "basis": "newest source_last_updated in the CSL",
    "source": "https://data.trade.gov/downloadable_consolidated_screening_list/v1/consolidated.json",
-   "updated": "2026-12-17T19:33:15Z"
+   "updated": "2026-12-18T20:10:07Z"
   },
   "dhs_uflpa": {
    "basis": "newest listing or Federal Register notice in the feed manifest",
@@ -56,7 +56,7 @@
   "ofac_sdn": {
    "basis": "Last-Modified of the OFAC Sanctions List Service file",
    "source": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV",
-   "updated": "2026-12-17T19:33:07Z"
+   "updated": "2026-12-18T16:32:24Z"
   }
  },
  "schema": 1
